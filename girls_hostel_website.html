@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajshree Girls Hostel</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --rose: #c4687a;
+        --rose-light: #f7e8eb;
+        --rose-dark: #8b3a4a;
+        --blush: #f9f0f2;
+        --cream: #fdf8f5;
+        --text: #2d1f23;
+        --muted: #7a6068;
+        --gold: #c9a96e;
+        --white: #ffffff;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(253, 248, 245, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(196, 104, 122, 0.15);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--rose-dark);
+        letter-spacing: 0.5px;
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.8rem;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        letter-spacing: 0.3px;
+      }
+      .nav-links a:hover {
+        color: var(--rose);
+      }
+      .nav-cta {
+        background: var(--rose);
+        color: white;
+        padding: 0.45rem 1.2rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--rose-dark);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 80px 2rem 0;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          #f9f0f2 0%,
+          #fdf8f5 50%,
+          #f0e8ec 100%
+        );
+      }
+      .hero-circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.12;
+      }
+      .h1 {
+        width: 600px;
+        height: 600px;
+        background: var(--rose);
+        top: -100px;
+        right: -150px;
+      }
+      .h2 {
+        width: 300px;
+        height: 300px;
+        background: var(--gold);
+        bottom: -50px;
+        left: -80px;
+      }
+      .hero-content {
+        position: relative;
+        text-align: center;
+        max-width: 680px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--rose-light);
+        color: var(--rose-dark);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.5px;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 3.2rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text);
+        margin-bottom: 1rem;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--rose);
+        color: white;
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .btn-primary:hover {
+        background: var(--rose-dark);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        border: 1.5px solid var(--rose);
+        color: var(--rose);
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: var(--rose-light);
+      }
+      .stats {
+        display: flex;
+        gap: 2.5rem;
+        justify-content: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(196, 104, 122, 0.15);
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--rose-dark);
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 2px;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 5rem 2rem;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--rose);
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.8rem;
+      }
+      .section-sub {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 500px;
+        line-height: 1.6;
+      }
+
+      /* BUILDINGS CHOOSER */
+      .buildings {
+        background: var(--white);
+      }
+      .building-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      .building-card {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+      }
+      .building-card:hover {
+        border-color: var(--rose);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(196, 104, 122, 0.15);
+      }
+      .b-img {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        position: relative;
+      }
+      .b1-img {
+        background: linear-gradient(135deg, #f7e8eb, #eed5da);
+      }
+      .b2-img {
+        background: linear-gradient(135deg, #e8eef7, #d5dded);
+      }
+      .b-emoji {
+        font-size: 4rem;
+      }
+      .b-body {
+        padding: 1.5rem;
+        background: var(--white);
+        border-top: 1px solid rgba(196, 104, 122, 0.1);
+      }
+      .b-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+      .b-sub {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .b-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .tag {
+        background: var(--rose-light);
+        color: var(--rose-dark);
+        padding: 0.3rem 0.7rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+      .tag.ac {
+        background: #e8f4fd;
+        color: #1a6fa8;
+      }
+      .tag.duct {
+        background: #e8f7ed;
+        color: #1a6a2e;
+      }
+      .explore-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: var(--rose);
+        color: white;
+        padding: 0.7rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        margin-top: 1.2rem;
+        transition: background 0.2s;
+      }
+      .explore-btn:hover {
+        background: var(--rose-dark);
+      }
+
+      /* ROOMS */
+      .rooms {
+        background: var(--blush);
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: 0.5rem 1.2rem;
+        border-radius: 20px;
+        border: 1.5px solid var(--rose-light);
+        background: var(--white);
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .tab.active,
+      .tab:hover {
+        background: var(--rose);
+        color: white;
+        border-color: var(--rose);
+      }
+      .rooms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+      }
+      .room-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .room-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(196, 104, 122, 0.12);
+      }
+      .room-img {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+      }
+      .r1 {
+        background: linear-gradient(135deg, #fce8ec, #f7d5db);
+      }
+      .r2 {
+        background: linear-gradient(135deg, #e8f3fc, #d5e8f7);
+      }
+      .r3 {
+        background: linear-gradient(135deg, #e8fce8, #d5f0d5);
+      }
+      .r4 {
+        background: linear-gradient(135deg, #fdf5e8, #f7ead5);
+      }
+      .room-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--rose-dark);
+        padding: 0.25rem 0.6rem;
+        border-radius: 10px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .room-body {
+        padding: 1.2rem;
+      }
+      .room-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+      .room-desc {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 0.8rem;
+        line-height: 1.5;
+      }
+      .room-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--rose);
+        display: flex;
+        align-items: baseline;
+        gap: 0.3rem;
+      }
+      .room-price span {
+        font-size: 0.75rem;
+        font-family: "DM Sans", sans-serif;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .amenity-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.7rem;
+        flex-wrap: wrap;
+      }
+      .amenity {
+        font-size: 0.72rem;
+        background: var(--blush);
+        color: var(--muted);
+        padding: 0.2rem 0.5rem;
+        border-radius: 8px;
+      }
+
+      /* 360 VIEW */
+      .view360 {
+        background: var(--white);
+      }
+      .view-container {
+        background: linear-gradient(135deg, #f7e8eb, #f0e0e5);
+        border-radius: 24px;
+        padding: 3rem;
+        text-align: center;
+        margin-top: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .view-icon {
+        font-size: 5rem;
+        margin-bottom: 1rem;
+      }
+      .view-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--rose-dark);
+        margin-bottom: 0.8rem;
+      }
+      .view-sub {
+        color: var(--muted);
+        font-size: 0.9rem;
+        max-width: 400px;
+        margin: 0 auto 2rem;
+      }
+      .view-thumbs {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+      }
+      .vthumb {
+        width: 100px;
+        height: 70px;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        transition: all 0.2s;
+      }
+      .vthumb:hover,
+      .vthumb.active {
+        border-color: var(--rose);
+        transform: scale(1.05);
+      }
+      .vt1 {
+        background: #fce8ec;
+      }
+      .vt2 {
+        background: #e8f3fc;
+      }
+      .vt3 {
+        background: #e8fce8;
+      }
+      .vt4 {
+        background: #fdf5e8;
+      }
+      .view-btn {
+        background: var(--rose);
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 25px;
+        border: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .view-btn:hover {
+        background: var(--rose-dark);
+      }
+
+      /* REVIEWS */
+      .reviews {
+        background: var(--blush);
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+      }
+      .review-card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 1.5rem;
+        position: relative;
+      }
+      .review-card::before {
+        content: '"';
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        color: var(--rose-light);
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        line-height: 1;
+      }
+      .review-text {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-top: 1.5rem;
+        margin-bottom: 1.2rem;
+      }
+      .reviewer {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .rev-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--rose-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .rev-name {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+      .rev-info {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .stars {
+        color: var(--gold);
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+      }
+
+      /* FACILITIES */
+      .facilities {
+        background: var(--white);
+      }
+      .fac-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+      .fac-card {
+        background: var(--blush);
+        border-radius: 16px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        transition: transform 0.2s;
+      }
+      .fac-card:hover {
+        transform: translateY(-3px);
+      }
+      .fac-icon {
+        font-size: 2rem;
+        margin-bottom: 0.7rem;
+      }
+      .fac-name {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: var(--text);
+      }
+
+      /* MAP */
+      .map-section {
+        background: var(--blush);
+      }
+      .map-wrapper {
+        margin-top: 2.5rem;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+      .map-frame {
+        width: 100%;
+        height: 380px;
+        border: none;
+        border-radius: 20px;
+      }
+      .map-overlay-card {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        background: var(--white);
+        border-radius: 16px;
+        padding: 1.2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        max-width: 240px;
+      }
+      .map-hostel-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+      .map-addr {
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+      }
+      .directions-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--rose);
+        color: white;
+        padding: 0.5rem 0.9rem;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      /* CONTACT */
+      .contact {
+        background: linear-gradient(135deg, #8b3a4a, #c4687a);
+      }
+      .contact .section-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .contact .section-title {
+        color: var(--white);
+      }
+      .contact .section-sub {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+      .contact-info {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .c-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .c-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+      .c-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 0.2rem;
+      }
+      .c-value {
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .inquiry-form {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 2rem;
+      }
+      .form-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        color: var(--white);
+        margin-bottom: 1.5rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .f-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        color: white;
+        font-size: 0.88rem;
+        font-family: "DM Sans", sans-serif;
+      }
+      .f-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .f-input:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+      .f-select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        color: white;
+        font-size: 0.88rem;
+        font-family: "DM Sans", sans-serif;
+        margin-bottom: 1rem;
+      }
+      .f-select option {
+        color: var(--text);
+        background: white;
+      }
+      .submit-btn {
+        width: 100%;
+        background: white;
+        color: var(--rose-dark);
+        padding: 0.85rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .submit-btn:hover {
+        background: var(--rose-light);
+        transform: translateY(-1px);
+      }
+
+      /* WHATSAPP */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: #25d366;
+        color: white;
+        padding: 0.8rem 1.2rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        transition: transform 0.2s;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.05);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--text);
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.82rem;
+      }
+      footer strong {
+        color: white;
+        font-family: "Playfair Display", serif;
+      }
+
+      @media (max-width: 700px) {
+        .building-grid,
+        .contact-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .stats {
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Rajshree <span>Girls Hostel</span></div>
+      <ul class="nav-links">
+        <li><a href="#buildings">Buildings</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Enquire Now</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-circle h1"></div>
+        <div class="hero-circle h2"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">✦ Safe · Comfortable · Home Away from Home</div>
+        <h1>A Safe Space for<br /><em>Every Girl</em> to Thrive</h1>
+        <p>
+          Premium girls hostel with fully furnished rooms, 24/7 security, and
+          all modern amenities. Two buildings — every comfort covered.
+        </p>
+        <div class="hero-btns">
+          <a href="#buildings" class="btn-primary">Explore Buildings →</a>
+          <a href="#rooms" class="btn-outline">View Rooms</a>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Buildings</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Room Types</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Security</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.8★</div>
+            <div class="stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILDINGS -->
+    <section class="buildings" id="buildings">
+      <div class="container">
+        <div class="section-label">Our Properties</div>
+        <div class="section-title">Choose Your Building</div>
+        <p class="section-sub">
+          Two beautifully maintained buildings with different room
+          configurations to suit your needs and budget.
+        </p>
+        <div class="building-grid">
+          <div class="building-card">
+            <div class="b-img b1-img">
+              <span class="b-emoji">🏠</span>
+            </div>
+            <div class="b-body">
+              <div class="b-title">Building 1 — Rajshree Wing</div>
+              <div class="b-sub">
+                4 room types · 2/3/4-sharing · AC & Duct options
+              </div>
+              <div class="b-tags">
+                <span class="tag">2-Bed</span>
+                <span class="tag">3-Bed</span>
+                <span class="tag">4-Bed</span>
+                <span class="tag ac">AC Available</span>
+                <span class="tag duct">Duct Cooling</span>
+              </div>
+              <a href="#b1rooms" class="explore-btn">Explore Building 1</a>
+            </div>
+          </div>
+          <div class="building-card">
+            <div class="b-img b2-img">
+              <span class="b-emoji">🏢</span>
+            </div>
+            <div class="b-body">
+              <div class="b-title">Building 2 — Lotus Wing</div>
+              <div class="b-sub">
+                2 room types · 2/3-sharing · AC & Duct options
+              </div>
+              <div class="b-tags">
+                <span class="tag">2-Bed</span>
+                <span class="tag">3-Bed</span>
+                <span class="tag ac">AC Available</span>
+                <span class="tag duct">Duct Cooling</span>
+              </div>
+              <a href="#b2rooms" class="explore-btn">Explore Building 2</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS -->
+    <section class="rooms" id="rooms">
+      <div class="container">
+        <div class="section-label">Room Categories</div>
+        <div class="section-title">Find Your Perfect Room</div>
+        <div class="tabs">
+          <div class="tab active" onclick="filterRooms('all', this)">
+            All Rooms
+          </div>
+          <div class="tab" onclick="filterRooms('b1', this)">Building 1</div>
+          <div class="tab" onclick="filterRooms('b2', this)">Building 2</div>
+          <div class="tab" onclick="filterRooms('ac', this)">AC Rooms</div>
+          <div class="tab" onclick="filterRooms('duct', this)">Duct Rooms</div>
+        </div>
+        <div class="rooms-grid" id="rooms-grid">
+          <!-- B1 Rooms -->
+          <div class="room-card" data-cat="b1 ac">
+            <div class="room-img r1">
+              <span>🛏️</span><span class="room-badge">Building 1 · AC</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">2-Bed AC Room</div>
+              <div class="room-desc">
+                Cozy double sharing room with split AC, attached bathroom, and
+                study table.
+              </div>
+              <div class="room-price">
+                ₹8,500 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">❄️ AC</span
+                ><span class="amenity">🚿 Attached Bath</span
+                ><span class="amenity">📚 Study Table</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b1 duct">
+            <div class="room-img r2">
+              <span>🛏️</span><span class="room-badge">Building 1 · Duct</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">2-Bed Duct Room</div>
+              <div class="room-desc">
+                Spacious double sharing with duct cooling, common bathroom, and
+                wardrobe.
+              </div>
+              <div class="room-price">
+                ₹6,500 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">🌬️ Duct</span
+                ><span class="amenity">🚿 Common Bath</span
+                ><span class="amenity">👗 Wardrobe</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b1 ac">
+            <div class="room-img r3">
+              <span>🛌</span><span class="room-badge">Building 1 · AC</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">3-Bed AC Room</div>
+              <div class="room-desc">
+                Triple sharing AC room with spacious layout, individual lockers,
+                and natural light.
+              </div>
+              <div class="room-price">
+                ₹7,000 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">❄️ AC</span
+                ><span class="amenity">🔒 Locker</span
+                ><span class="amenity">🪴 Natural Light</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b1 duct">
+            <div class="room-img r4">
+              <span>🛌</span><span class="room-badge">Building 1 · Duct</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">3-Bed Duct Room</div>
+              <div class="room-desc">
+                Comfortable triple sharing with duct cooling, fans, and personal
+                storage space.
+              </div>
+              <div class="room-price">
+                ₹5,500 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">🌬️ Duct</span
+                ><span class="amenity">💨 Fan</span
+                ><span class="amenity">🗄️ Storage</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b1 ac">
+            <div class="room-img r1">
+              <span>🏠</span><span class="room-badge">Building 1 · AC</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">4-Bed AC Room</div>
+              <div class="room-desc">
+                Quad sharing with split AC, bunk beds, individual shelf, and
+                bright ventilation.
+              </div>
+              <div class="room-price">
+                ₹5,000 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">❄️ AC</span
+                ><span class="amenity">🛏️ Bunk Beds</span
+                ><span class="amenity">📦 Shelf</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b1 duct">
+            <div class="room-img r2">
+              <span>🏠</span><span class="room-badge">Building 1 · Duct</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">4-Bed Duct Room</div>
+              <div class="room-desc">
+                Budget-friendly quad sharing with duct cooling, ideal for
+                students.
+              </div>
+              <div class="room-price">
+                ₹4,000 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">🌬️ Duct</span
+                ><span class="amenity">💨 Fan</span
+                ><span class="amenity">📚 Study Area</span>
+              </div>
+            </div>
+          </div>
+          <!-- B2 Rooms -->
+          <div class="room-card" data-cat="b2 ac">
+            <div class="room-img r3">
+              <span>🌸</span><span class="room-badge">Building 2 · AC</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">2-Bed AC Room</div>
+              <div class="room-desc">
+                Premium double sharing in Lotus Wing with AC, attached bath, and
+                balcony access.
+              </div>
+              <div class="room-price">
+                ₹9,000 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">❄️ AC</span
+                ><span class="amenity">🚿 Attached Bath</span
+                ><span class="amenity">🌿 Balcony</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b2 duct">
+            <div class="room-img r4">
+              <span>🌸</span><span class="room-badge">Building 2 · Duct</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">2-Bed Duct Room</div>
+              <div class="room-desc">
+                Comfortable double sharing in Building 2 with duct cooling and
+                storage.
+              </div>
+              <div class="room-price">
+                ₹7,000 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">🌬️ Duct</span
+                ><span class="amenity">👗 Wardrobe</span
+                ><span class="amenity">🔒 Safe</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b2 ac">
+            <div class="room-img r1">
+              <span>💐</span><span class="room-badge">Building 2 · AC</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">3-Bed AC Room</div>
+              <div class="room-desc">
+                Triple sharing with AC in Lotus Wing, spacious and
+                well-ventilated.
+              </div>
+              <div class="room-price">
+                ₹7,500 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">❄️ AC</span
+                ><span class="amenity">📚 Study Table</span
+                ><span class="amenity">🌙 Night Lamp</span>
+              </div>
+            </div>
+          </div>
+          <div class="room-card" data-cat="b2 duct">
+            <div class="room-img r2">
+              <span>💐</span><span class="room-badge">Building 2 · Duct</span>
+            </div>
+            <div class="room-body">
+              <div class="room-name">3-Bed Duct Room</div>
+              <div class="room-desc">
+                Affordable triple sharing in Building 2 with duct cooling and
+                shared amenities.
+              </div>
+              <div class="room-price">
+                ₹5,800 <span>/month per person</span>
+              </div>
+              <div class="amenity-row">
+                <span class="amenity">🌬️ Duct</span
+                ><span class="amenity">💨 Fan</span
+                ><span class="amenity">📦 Storage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 360 GALLERY -->
+    <section class="view360" id="gallery">
+      <div class="container">
+        <div class="section-label">Virtual Tour</div>
+        <div class="section-title">360° Room Views & Gallery</div>
+        <p class="section-sub">
+          Take a virtual tour of our rooms before booking. See every corner from
+          home.
+        </p>
+        <div class="view-container">
+          <div class="view-icon">🔄</div>
+          <div class="view-title">Interactive 360° Virtual Tour</div>
+          <div class="view-sub">
+            Click on any room below to start the virtual tour and explore in
+            full 360°
+          </div>
+          <div class="view-thumbs">
+            <div
+              class="vthumb vt1 active"
+              onclick="selectView(this, '2-Bed AC Room')"
+            >
+              🛏️<br /><small
+                style="font-size: 0.6rem; margin-top: 2px; color: #8b3a4a"
+                >2-Bed AC</small
+              >
+            </div>
+            <div class="vthumb vt2" onclick="selectView(this, '3-Bed AC Room')">
+              🛌<br /><small
+                style="font-size: 0.6rem; margin-top: 2px; color: #1a6fa8"
+                >3-Bed AC</small
+              >
+            </div>
+            <div
+              class="vthumb vt3"
+              onclick="selectView(this, '4-Bed Duct Room')"
+            >
+              🏠<br /><small
+                style="font-size: 0.6rem; margin-top: 2px; color: #1a6a2e"
+                >4-Bed Duct</small
+              >
+            </div>
+            <div class="vthumb vt4" onclick="selectView(this, 'Common Areas')">
+              ☕<br /><small
+                style="font-size: 0.6rem; margin-top: 2px; color: #854f0b"
+                >Common Area</small
+              >
+            </div>
+          </div>
+          <button class="view-btn" id="view-btn-text" onclick="startTour()">
+            ▶ Start 360° Tour — 2-Bed AC Room
+          </button>
+          <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--muted)">
+            📸 Real photos will be added · Upload your room photos for the final
+            site
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section class="facilities" id="facilities">
+      <div class="container">
+        <div class="section-label">Amenities</div>
+        <div class="section-title">Everything You Need</div>
+        <p class="section-sub">
+          Thoughtfully designed to make your stay comfortable, safe, and
+          productive.
+        </p>
+        <div class="fac-grid">
+          <div class="fac-card">
+            <div class="fac-icon">🔒</div>
+            <div class="fac-name">24/7 Security</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">📡</div>
+            <div class="fac-name">High-Speed WiFi</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🍽️</div>
+            <div class="fac-name">Mess / Canteen</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">👗</div>
+            <div class="fac-name">Laundry Service</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">📷</div>
+            <div class="fac-name">CCTV Cameras</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🚿</div>
+            <div class="fac-name">Hot Water</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">⚡</div>
+            <div class="fac-name">Power Backup</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🧹</div>
+            <div class="fac-name">Housekeeping</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🅿️</div>
+            <div class="fac-name">Parking</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">📚</div>
+            <div class="fac-name">Study Room</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🌿</div>
+            <div class="fac-name">Green Terrace</div>
+          </div>
+          <div class="fac-card">
+            <div class="fac-icon">🏥</div>
+            <div class="fac-name">Medical Aid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-label">Testimonials</div>
+        <div class="section-title">What Our Residents Say</div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <div class="review-text">
+              I have been staying here for 2 years. The security is excellent
+              and the staff is very cooperative. Feels like home. The food in
+              the mess is also really good!
+            </div>
+            <div class="reviewer">
+              <div class="rev-avatar">👩</div>
+              <div>
+                <div class="rev-name">Priya Sharma</div>
+                <div class="rev-info">Building 1 · 2-Bed AC · 2 years</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <div class="review-text">
+              Best hostel in the city for girls! Clean rooms, 24/7 hot water,
+              and the WiFi is super fast. The location is also very convenient
+              for college students.
+            </div>
+            <div class="reviewer">
+              <div class="rev-avatar">👧</div>
+              <div>
+                <div class="rev-name">Anjali Verma</div>
+                <div class="rev-info">Building 2 · 3-Bed AC · 1 year</div>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <div class="review-text">
+              Very safe and comfortable place. The management is responsive and
+              maintenance issues are fixed quickly. The terrace garden is my
+              favorite spot to study!
+            </div>
+            <div class="reviewer">
+              <div class="rev-avatar">🧕</div>
+              <div>
+                <div class="rev-name">Neha Singh</div>
+                <div class="rev-info">Building 1 · 4-Bed Duct · 6 months</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section" id="location">
+      <div class="container">
+        <div class="section-label">Location</div>
+        <div class="section-title">Find Us Easily</div>
+        <p class="section-sub">
+          Centrally located with easy access to colleges, hospitals, and
+          markets.
+        </p>
+        <div class="map-wrapper">
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116879.36735820978!2d77.3497!3d23.2599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c428f8fd68fbd%3A0x2155716d572d4f8!2sBhopal%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="map-overlay-card">
+            <div class="map-hostel-name">🌸 Rajshree Girls Hostel</div>
+            <div class="map-addr">
+              📍 [Your Full Address Here]<br />Bhopal, Madhya Pradesh
+            </div>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              class="directions-btn"
+              >📍 Get Directions</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-label">Get in Touch</div>
+        <div class="section-title">Enquire About Rooms</div>
+        <p class="section-sub">
+          Fill the form below or reach us directly. We'll get back to you within
+          2 hours.
+        </p>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="c-item">
+              <div class="c-icon">📞</div>
+              <div>
+                <div class="c-label">Call / WhatsApp</div>
+                <div class="c-value">+91 0000 000 000</div>
+                <div class="c-value">+91 0000 000 000 </div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon">📍</div>
+              <div>
+                <div class="c-label">Building 1 Address</div>
+                <div class="c-value">[Your Building 1 Address]</div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon">🏢</div>
+              <div>
+                <div class="c-label">Building 2 Address</div>
+                <div class="c-value">[Your Building 2 Address]</div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon">🕐</div>
+              <div>
+                <div class="c-label">Visiting Hours</div>
+                <div class="c-value">10:00 AM – 8:00 PM (Mon–Sun)</div>
+              </div>
+            </div>
+          </div>
+          <div class="inquiry-form">
+            <div class="form-title">Send an Inquiry</div>
+            <div class="form-row">
+              <input class="f-input" type="text" placeholder="Your Name" />
+              <input class="f-input" type="tel" placeholder="Phone Number" />
+            </div>
+            <select class="f-select">
+              <option value="">Select Building</option>
+              <option>Building 1 — Rajshree Wing</option>
+              <option>Building 2 — Lotus Wing</option>
+              <option>Any Building</option>
+            </select>
+            <select class="f-select">
+              <option value="">Select Room Type</option>
+              <option>2-Bed AC</option>
+              <option>2-Bed Duct</option>
+              <option>3-Bed AC</option>
+              <option>3-Bed Duct</option>
+              <option>4-Bed AC (Building 1)</option>
+              <option>4-Bed Duct (Building 1)</option>
+            </select>
+            <input
+              class="f-input"
+              type="text"
+              placeholder="Move-in Date (approx.)"
+              style="width: 100%; margin-bottom: 1rem"
+            />
+            <button class="submit-btn" onclick="submitForm()">
+              Send Inquiry ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP FLOAT -->
+    <a
+      href="https://wa.me/1234567890?text=Hello! I'm interested in your Girls Hostel rooms."
+
+      class="whatsapp-float"
+      target="_blank"
+    >
+      💬 WhatsApp Us
+    </a>
+
+    <footer>
+      <strong>Rajshree Girls Hostel</strong> — Building 1 & 2, Bhopal, MP<br />
+      <span style="margin-top: 0.4rem; display: block"
+        >© 2025 All Rights Reserved · Safe · Secure · Home</span
+      >
+    </footer>
+
+    <script>
+      function filterRooms(cat, el) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        el.classList.add("active");
+        document.querySelectorAll(".room-card").forEach((card) => {
+          if (cat === "all" || card.dataset.cat.includes(cat)) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      let selectedRoom = "2-Bed AC Room";
+      function selectView(el, room) {
+        document
+          .querySelectorAll(".vthumb")
+          .forEach((t) => t.classList.remove("active"));
+        el.classList.add("active");
+        selectedRoom = room;
+        document.getElementById("view-btn-text").textContent =
+          "▶ Start 360° Tour — " + room;
+      }
+
+      function startTour() {
+        alert(
+          "360° tour for " +
+            selectedRoom +
+            " will open here.\n\nTo activate: Upload your 360° photos and we will integrate them into the virtual tour viewer.",
+        );
+      }
+
+      function submitForm() {
+        alert(
+          "✓ Inquiry sent! We will contact you within 2 hours.\n\nFor faster response, WhatsApp us directly.",
+        );
+      }
+    </script>
+  </body>
+</html>
